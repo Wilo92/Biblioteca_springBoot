@@ -1,0 +1,15 @@
+# Archivos del IDE (IntelliJ)
+.idea/
+*.iml
+
+# Carpeta de compilación de Maven
+/target/
+
+# Logs y bases de datos en memoria (H2)
+*.log
+*.h2.db
+
+# Clases compiladas y archivos de empaquetado
+*.class
+*.jar
+*.war
