@@ -1,82 +1,78 @@
+// Archivo: com/example/biblioteca/model/BibliotecaModel.java
 package com.example.biblioteca.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
 import java.util.Date;
 
-@Entity // Marca la clase como una Entidad/Tabla de base de datos
+// La entidad debe tener campos privados y métodos públicos (Encapsulación)
+@Entity
 public class BibliotecaModel {
 
-    // 1. Clave Primaria (ID)
+    // Campos internos y de la DB
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    // 2. Atributos Privados (Encapsulamiento)
+    // Campos del negocio
     private String nombre;
-    private int numero;
-    private double valor;
-    private String descripcion;
-    private Date fechaCreacion; // Usamos Date en lugar de String
+    private String autor;
+    private Integer anioPublicacion;
+
+    // Campos de auditoría/estado
+    private Date fechaCreacion;
     private String estado;
 
-    // 3. Constructor Vacío (Obligatorio para JPA)
-    public BibliotecaModel() {
-    }
+    // Constructor vacío (necesario para JPA/Hibernate)
+    public BibliotecaModel() {}
 
-    // 4. Getters y Setters para acceso encapsulado
+    // --- GETTERS Y SETTERS ---
 
+    // Getters
     public String getId() {
         return id;
     }
-
-    // No se define setId para que JPA maneje la generación. Si es manual, se puede añadir.
-    // public void setId(String id) { this.id = id; }
 
     public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getAutor() {
+        return autor;
     }
 
-    public int getNumero() {
-        return numero;
-    }
-
-    public void setNumero(int numero) {
-        this.numero = numero;
-    }
-
-    public double getValor() {
-        return valor;
-    }
-
-    public void setValor(double valor) {
-        this.valor = valor;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public Integer getAnioPublicacion() {
+        return anioPublicacion;
     }
 
     public Date getFechaCreacion() {
         return fechaCreacion;
     }
 
-    public void setFechaCreacion(Date fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
-    }
-
     public String getEstado() {
         return estado;
+    }
+
+    // Setters
+
+    // El ID no se suele setear manualmente, pero es bueno tenerlo para pruebas si es necesario
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setAutor(String autor) { // <--- ESTE ES EL MÉTODO QUE FALTABA
+        this.autor = autor;
+    }
+
+    public void setAnioPublicacion(Integer anioPublicacion) {
+        this.anioPublicacion = anioPublicacion;
+    }
+
+    public void setFechaCreacion(Date fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
     public void setEstado(String estado) {
